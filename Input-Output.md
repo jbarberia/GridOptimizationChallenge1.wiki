@@ -5,18 +5,18 @@ There are a lot of useful functions in [PowerModelsSecurityConstrained](https://
 ## Read a file
 There are 4 inputs files:
 * case.con: PSSE contingency file.
-* case.inl: 
+* case.inl: PSSE generator reponse file.
 * case.raw: PSSE power flow raw data (network structure).
-* case.rop:
+* case.rop: PSSE generator cost file.
 
 ```julia
-goc_data = parse_c1_files(
+goc_data = PMSC.parse_c1_files(
     "scenario_1/case.con",
     "scenario_1/case.inl",
     "scenario_1/case.raw",
     "scenario_1/case.rop",
     scenario_id="scenario_1")
-network = build_c1_pm_model(goc_data)
+network = PMSC.build_c1_pm_model(goc_data)
 ```
 
 ## Write a solution
@@ -27,14 +27,15 @@ There 2 types of output files:
 
 ### Solution of type 1 (base case)
 ```julia
-
-
+sol1 = PMSC.write_c1_solution1(network, solution_file=solution_path_1)
 ```
 
 
 ### Solution of type 2 (cotingency)
 ```julia
-
+open(solution_path_2, "a") do sol_file
+    sol2 = PMSC.write_c1_solution2_contingency(sol_file, network, result["solution"])
+end
 ```
 
 
