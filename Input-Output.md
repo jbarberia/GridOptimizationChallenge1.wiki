@@ -39,7 +39,15 @@ end
 ```
 
 
-### 
+# Evaluation
+The evaluation of the solution files is done trough [the GOC evaluation script](https://github.com/GOCompetition/Evaluation):
+
+```bash
+python ~/.python/Evaluation/test.py scenario_1/case.raw scenario_1/case.rop scenario_1/case.con scenario_1/case.inl solution_1.txt solution_2.txt summary.csv detail.csv
+```
+
+The `detail.csv` is a file with the objective, penalizations, infeasibilities and violations of each case (base case + contingencies)
+
 
 
 
